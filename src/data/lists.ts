@@ -1,12 +1,12 @@
 /**
- * The four ready-made lists (docs/ready-made-lists.md).
+ * The five ready-made lists (docs/ready-made-lists.md).
  *
  * A list sets how many days the planner covers, or, for the grab bag, swaps
  * the home list for a bag you can carry. The household still says who lives
  * there; the list says what for. The engine is in src/data/kit-rules.ts.
  */
 
-export type ListSlug = "72-hours" | "two-weeks-to-a-month" | "three-months" | "grab-bag";
+export type ListSlug = "72-hours" | "two-weeks-to-a-month" | "30-days" | "three-months" | "grab-bag";
 
 export type DayRule =
   /** One length only; the planner shows it as fixed text. */
@@ -25,7 +25,7 @@ export type ReadyList = {
   /** One line naming what it is for. */
   reasons: string;
   days: DayRule;
-  /** Position on any page that shows the four together, from 1. */
+  /** Position on any page that shows the five together, from 1. */
   order: number;
 };
 
@@ -45,8 +45,17 @@ const all: ReadyList[] = [
     description:
       "Everything in 72 hours, scaled up, plus a way to cook without power and more power for phones and a router.",
     reasons: "Shortages, storms and long outages.",
-    days: { kind: "range", min: 7, max: 30, default: 14 },
+    days: { kind: "range", min: 7, max: 29, default: 14 },
     order: 2,
+  },
+  {
+    slug: "30-days",
+    title: "30 days",
+    description:
+      "Month-long resilience: water, food, cooking, warmth, power, safety, sanitation, cash and medicines for 30 days at home. An optional step up from the government's 3 days.",
+    reasons: "Power, water, payments or shops disrupted for weeks.",
+    days: { kind: "fixed", days: 30 },
+    order: 3,
   },
   {
     slug: "three-months",
@@ -55,7 +64,7 @@ const all: ReadyList[] = [
       "A pantry built on bulk staples, a filter for long-term water, and food you rotate through as you eat it.",
     reasons: "Losing income, climate disruption or a longer crisis.",
     days: { kind: "range", min: 31, max: 90, default: 90 },
-    order: 3,
+    order: 4,
   },
   {
     slug: "grab-bag",
@@ -64,7 +73,7 @@ const all: ReadyList[] = [
       "One bag per person, packed for 3 days, kept by the door in case you are asked to leave home quickly.",
     reasons: "Being asked to leave home quickly, for example in a flood.",
     days: { kind: "none", days: 3 },
-    order: 4,
+    order: 5,
   },
 ];
 

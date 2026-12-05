@@ -13,7 +13,7 @@ function lengthOf(list: ReadyList): string {
 
 /**
  * The ready-made list the planner is showing, above the household panel,
- * with a "change kit" control that opens the four, and "your own length", as square option rows.
+ * with a "change kit" control that opens the five, and "your own length", as square option rows.
  * Choosing one applies at once and leaves the rows open, so arrow keys can
  * move through them; "done" closes them. The last row, "your own length",
  * clears the list and lets the days run anywhere from MIN_DAYS to MAX_DAYS.

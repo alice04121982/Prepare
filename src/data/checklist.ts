@@ -288,6 +288,72 @@ export const checklist: ChecklistCategory[] = [
     ],
   },
   {
+    slug: "a-month",
+    title: "A month at home",
+    intro:
+      "Optional. The government asks for 3 days. These are the extra things that keep a household safe, warm, fed and able to cook for 30 days if power, water, payments or shops are disrupted. Pick the 30 day list on the kit page to work out amounts for your household.",
+    items: [
+      {
+        item: "Carbon monoxide alarms",
+        amount: "One in each room with a gas, oil or solid fuel appliance, and one near where you sleep",
+        notes:
+          "The highest priority for a month. Cooking and heating in unusual ways raises the risk. Battery powered, marked EN 50291. Test monthly. Never use a camping stove, barbecue, charcoal or fire pit indoors.",
+      },
+      {
+        item: "Water for the full month",
+        amount: "3 litres per person per day to drink, about 90 litres per person for 30 days",
+        notes:
+          "Store the first 14 days in bottles and containers. Cover the rest with large containers, a filter (Sawyer or LifeStraw type) rated for the full month, and purification tablets sized to it. Up to 10 litres per person per day with cooking and washing.",
+      },
+      {
+        item: "Food for 30 days, planned by calories",
+        amount: "About 2,000 kcal per adult per day, 60,000 kcal for 30 days",
+        notes:
+          "Rice, pasta, oats, lentils, tinned fish, beans and tomatoes, oil, long-life milk, tea, salt, sugar, and some comfort food. Eat from the stock and replace it, oldest first.",
+      },
+      {
+        item: "A way to cook without power",
+        amount: "A 2-burner camping stove, a spare single burner, and 6 to 10 screw-thread gas canisters",
+        notes:
+          "Plus a pan with a lid, a stove-top kettle, a lighter and matches, and a manual tin opener. Use outdoors only. Store canisters cool, dry, ventilated and out of direct sun, with only a few indoors.",
+      },
+      {
+        item: "Warmth for weeks",
+        amount: "A 4-season sleeping bag each, blankets, thermal layers, hats, hot-water bottles and flasks",
+        notes:
+          "Keep one room warm rather than the whole home. Never heat a room with a stove, barbecue or gas hob.",
+      },
+      {
+        item: "Power and communication",
+        amount: "Power banks, a folding solar panel, a wind-up or battery radio, head torches and spare batteries",
+        notes:
+          "A small power station runs phones, lights, a laptop and a router. It cannot run an electric hob, oven, kettle or heater.",
+      },
+      {
+        item: "Fire safety",
+        amount: "Test smoke alarms, a fire blanket for the kitchen, a small extinguisher",
+        notes: "More candles, stoves and heaters mean more fire risk. If a fire is not small, get out, stay out and call 999.",
+      },
+      {
+        item: "Sanitation for a month",
+        amount: "Bin bags, wet wipes, soap, toothpaste, toilet paper, and a bucket toilet as a fallback",
+        notes:
+          "Use the bucket toilet only if flushing stops. Line it, add absorbent, tie the bag, keep it lidded, and ask your water company or council what to do with the bags.",
+      },
+      {
+        item: "Cash and documents for a month",
+        amount: "A few hundred pounds in small notes and coins, printed copies of ID, insurance and key phone numbers",
+        notes: "Small notes and pound coins, because shops may not have change for a £50. Keep it hidden and dry.",
+      },
+      {
+        item: "Medicines for a month",
+        amount: "A prescription buffer of up to 28 days where your GP allows, plus pet and baby items",
+        notes:
+          "Ask your GP or pharmacist to order repeats a few days early. Never ration a medicine to stretch it. Ask a pharmacist.",
+      },
+    ],
+  },
+  {
     slug: "household-specific",
     title: "Household-specific",
     intro:

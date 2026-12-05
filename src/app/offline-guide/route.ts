@@ -7,6 +7,8 @@ import { faq } from "@/data/faq";
 import { nationsNote, officialChannels, officialChannelsIntro } from "@/data/official-channels";
 import { guides } from "@/data/guides";
 import { scenarios } from "@/data/scenarios";
+import { coSymptoms, ifUnwell, safetyNumbers, safetyRules } from "@/data/safety";
+import { checkColumns, checkRows, extraHelp, phonesDown, planHowTo, shareColumns, shareRows } from "@/data/neighbour-plan";
 import { SITE_URL } from "@/lib/site";
 
 /**
@@ -99,6 +101,28 @@ function build() {
     .map((c) => `<li><strong>${esc(c.name)}</strong><span>${esc(c.what)}${c.url ? ` ${esc(c.url.replace("https://www.", "").replace("https://", ""))}` : ""}</span></li>`)
     .join("");
 
+  const safety = `<aside class="box"><p class="bt">Never use a camping stove, barbecue, charcoal or fire pit indoors</p><p>They give off carbon monoxide, which you cannot see, smell or taste. It kills. Cook outside. Never run a petrol generator indoors or plug it into a wall socket. Keep gas canisters cool, dry and ventilated, and only a few indoors. In danger: 999. Unwell and unsure: 111.</p></aside>${steps(
+    safetyRules.map((r) => ({ title: r.title, body: `${r.body} ${r.points.join(" ")}` })),
+  )}<aside class="box"><p class="bt">${esc(ifUnwell.title)}</p><p>${esc(ifUnwell.steps.join(" "))}</p><p>Signs of carbon monoxide poisoning: ${esc(coSymptoms.join(", ").toLowerCase())}.</p></aside><ul class="numbers">${safetyNumbers
+    .map((n) => `<li><strong>${esc(n.number)}</strong><span>${esc(n.what)}</span></li>`)
+    .join("")}</ul>`;
+
+  const blankRows = (cols: number, rows: number) =>
+    Array.from({ length: rows }, () => `<tr>${"<td></td>".repeat(cols)}</tr>`).join("");
+  const plan = `<p style="margin-top:12px">${esc(planHowTo.map((p) => `${p.title}. ${p.body}`).join(" "))}</p>
+<h3>1. who checks on whom</h3>
+<table><thead><tr>${checkColumns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${blankRows(checkColumns.length, checkRows)}</tbody></table>
+<h3>2. what we can share</h3>
+<table><thead><tr>${shareColumns.map((c) => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>${shareRows
+    .map((r) => `<tr><th scope="row">${esc(r)}</th><td></td></tr>`)
+    .join("")}</tbody></table>
+<h3>3. if phones are down</h3>
+<table><tbody>${phonesDown.map((p) => `<tr><th scope="row">${esc(p.label)}<br><span class="hint">${esc(p.hint)}</span></th><td></td></tr>`).join("")}</tbody></table>
+<h3>4. who may need extra help</h3>
+<p>Only with their agreement. First names only.</p>
+<ul class="plain">${extraHelp.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
+<p class="made">Keep this indoors. Only share a number or address with the person's agreement.</p>`;
+
   const numbers = NUMBERS.map(([n, what]) => `<li><strong>${esc(n)}</strong><span>${esc(what)}</span></li>`).join("");
 
   return `<!DOCTYPE html>
@@ -142,10 +166,16 @@ ul{list-style:none;padding:0}
 .steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;border-top:3px solid var(--ink);padding:12px 0}
 .steps .n{background:var(--ink);color:var(--paper);width:40px;height:40px;display:grid;place-items:center;font-weight:900;font-size:22px;font-variation-settings:"wdth" 115}
 .steps p{margin-top:2px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{border:1px solid var(--ink);padding:8px 10px;text-align:left;vertical-align:top;font-size:15px}
+thead th{background:var(--hush)}
+td{height:38px}
+.hint{font-weight:400;color:var(--ink-2);font-size:14px}
+.plain li{padding:4px 0;border-bottom:1px solid var(--ink)}
 .q{margin-top:22px}
 .q p{margin-top:6px}
 footer{margin-top:56px;border-top:3px solid var(--ink);padding-top:14px;color:var(--ink-2);font-size:14px}
-@media print{body{font-size:11pt}.wrap{padding:0}h2{break-after:avoid}.guide,.cat,.scn{break-inside:avoid-page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{body{font-size:11pt}.wrap{padding:0}h2{break-after:avoid}.guide,.cat,.scn,table{break-inside:avoid-page}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -163,6 +193,9 @@ footer{margin-top:56px;border-top:3px solid var(--ink);padding-top:14px;color:va
 <h2>numbers to keep</h2>
 <ul class="numbers">${numbers}</ul>
 
+<h2>stay safe at home</h2>
+${safety}
+
 <h2>get these first</h2>
 <p style="margin-top:12px">If you are starting from nothing, these cover most short disruptions.</p>
 <ul class="first">${first}</ul>
@@ -175,6 +208,9 @@ ${stops}
 
 <h2>the full checklist</h2>
 ${kit}
+
+<h2>plan with friends and neighbours</h2>
+${plan}
 
 <h2>questions people ask</h2>
 ${questions}

@@ -51,6 +51,15 @@ const nextConfig: NextConfig = {
         destination: "https://stayprepared.co.uk/:path*",
         permanent: true,
       },
+      // stayprepared.com (and www) go to the one public address. These only
+      // take effect once both hosts are added to the Vercel project and their
+      // DNS points at Vercel (see docs/month-kit.md, "Domains").
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(www\\.)?stayprepared\\.com" }],
+        destination: "https://stayprepared.co.uk/:path*",
+        permanent: true,
+      },
       // Pages folded into others when the site was simplified.
       { source: "/scenarios", destination: "/what-might-stop", permanent: true },
       { source: "/official-guidance", destination: "/what-might-stop", permanent: true },

@@ -7,14 +7,17 @@
  * as quoted by gov.uk. Other figures follow the site's checklist. Everything
  * is a planning figure, rounded up.
  *
- * A household can carry one of the four ready-made lists (src/data/lists.ts).
- * The first three set the days and change a few rules with duration: past 14
- * days bottled water gives way to a filter, tins drop to one a day and bulk
- * staples carry the rest, and from 7 days a camping stove joins the list. The
- * grab bag is a different list altogether, built by buildGrabBag().
+ * A household can carry one of the five ready-made lists (src/data/lists.ts).
+ * 72 hours, 2 weeks to a month and 3 months set the days and change a few
+ * rules with duration: past 14 days bottled water gives way to a filter, tins
+ * drop to one a day and bulk staples carry the rest, and from 7 days a
+ * camping stove joins the list. The 30 day list and the grab bag are
+ * different lists altogether, built by buildMonthKit() (src/data/month-kit.ts)
+ * and buildGrabBag().
  */
 
 import { clampDaysForList, isListSlug, type ListSlug } from "@/data/lists";
+import { buildMonthKit } from "@/data/month-kit";
 
 export type Household = {
   adults: number;
@@ -131,6 +134,7 @@ export function bottledWaterLitres(h: Household): number {
 
 export function buildKit(h: Household): { lines: KitLine[]; tasks: KitTask[] } {
   if (h.list === "grab-bag") return buildGrabBag(h);
+  if (h.list === "30-days") return buildMonthKit(h);
 
   const people = h.adults + h.children + h.babies;
   const peopleWhoDrink = h.adults + h.children;

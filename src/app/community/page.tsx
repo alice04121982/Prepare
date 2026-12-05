@@ -82,6 +82,9 @@ export default function CommunityPage() {
             <Link href="/checklist" className="btn btn-primary btn-lg">
               see what to get <Arrow />
             </Link>
+            <Link href="/neighbour-plan" className="btn btn-secondary btn-lg">
+              plan with neighbours <Arrow />
+            </Link>
           </div>
         </div>
       </section>
