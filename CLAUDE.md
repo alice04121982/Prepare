@@ -40,6 +40,9 @@ markup. `checklist.ts` (what to keep, with amounts and sourcing notes),
 `official-guidance.ts` (dated links), `products.ts` (Amazon ASINs),
 `guides.ts` (the short answer pages at `/guides/[slug]`, one question each,
 answer first, sources listed, `verified: false` until checked by hand).
+`month-kit.ts` (the 30 day list, `buildMonthKit()`, see `docs/month-kit.md`;
+its page is `/30-day-kit`, with `/safety` and `/neighbour-plan` beside it, and
+their words in `month-guide.ts`, `safety.ts` and `neighbour-plan.ts`).
 `household-kits.ts` (the 72 hour kit for six common households, one search
 page each at `/72-hour-kit/[slug]`, built by the planner's own engine).
 Every suggested item that has a product carries an "add to basket" button

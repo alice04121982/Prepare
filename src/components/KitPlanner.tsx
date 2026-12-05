@@ -12,6 +12,8 @@ import {
   type Household,
   type Retailer,
 } from "@/data/kit-rules";
+import Link from "next/link";
+import Callout from "@/components/Callout";
 import { ExternalLink } from "lucide-react";
 import { amazonProductUrl, productsFor, type Tier } from "@/data/products";
 import { Counter, DaysControl, FixedDays, OptionRow, TickBox } from "@/components/kit/Controls";
@@ -347,6 +349,31 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
           </div>
         </div>
 
+        {h.list === "30-days" ? (
+          <div className="mt-10">
+            <p className="measure text-[1.0625rem] leading-relaxed">
+              The government&apos;s advice is to be ready for at least 3 days. This 30 day list is an optional step up, for
+              anyone who wants to stay safe, warm, fed and able to cook for a month.{" "}
+              <Link href="/30-day-kit" className="font-bold">
+                How the 30 day kit works
+              </Link>
+              .
+            </p>
+            <Callout title="Before you light a stove or heater">
+              <p>
+                Never use a camping stove, barbecue, charcoal or fire pit indoors. Carbon monoxide kills. Do not run a
+                petrol generator indoors. If you feel dizzy, sick or have a headache near a stove or heater, get into
+                fresh air and call 999 or 111.
+              </p>
+              <p className="mt-2">
+                <Link href="/safety" className="font-bold">
+                  Read the full safety page
+                </Link>
+              </p>
+            </Callout>
+          </div>
+        ) : null}
+
         {/* Stage 1 */}
         <h3 id="kit-stage-1" className="h-sub mt-10">
           your shopping list
@@ -677,9 +704,15 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
                   {t.url ? (
                     <>
                       {" "}
-                      <a href={t.url} target="_blank" rel="noopener noreferrer" className="font-extrabold hover:decoration-4">
-                        {t.linkText ?? "More"}
-                      </a>
+                      {t.url.startsWith("/") ? (
+                        <Link href={t.url} className="font-extrabold hover:decoration-4">
+                          {t.linkText ?? "More"}
+                        </Link>
+                      ) : (
+                        <a href={t.url} target="_blank" rel="noopener noreferrer" className="font-extrabold hover:decoration-4">
+                          {t.linkText ?? "More"}
+                        </a>
+                      )}
                     </>
                   ) : null}
                 </span>

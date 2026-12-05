@@ -55,6 +55,13 @@ export default function SeventyTwoHourKitPage() {
             </Link>{" "}
             with any mix of adults, children, babies and pets.
           </p>
+          <p className="measure mt-4 text-[1.125rem] leading-relaxed">
+            Want more cover? The{" "}
+            <Link href="/30-day-kit" className="font-bold">
+              30 day kit
+            </Link>{" "}
+            is an optional step up for a month.
+          </p>
         </div>
       </section>
     </main>
