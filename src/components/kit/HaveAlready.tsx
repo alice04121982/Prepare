@@ -1,4 +1,4 @@
-import { DownArrow } from "@/components/kit/StillToGet";
+import { Check } from "lucide-react";
 import { Pictogram } from "@/components/kit/Pictogram";
 
 /**
@@ -14,7 +14,7 @@ const COMMON = [
   { id: "firstaid", label: "first aid kit" },
   { id: "tin-opener", label: "tin opener" },
   { id: "warmth", label: "blankets" },
-  { id: "loo", label: "toilet roll and bin bags" },
+  { id: "loo", label: "loo roll, bin bags" },
 ];
 
 /**
@@ -34,15 +34,14 @@ export function HaveAlready({
 }) {
   const choices = COMMON.filter((c) => lineIds.includes(c.id));
   if (!choices.length) return null;
-  const any = choices.some((c) => has(c.id));
 
   return (
-    <section aria-labelledby="have-h" className="no-print mt-10 border-[3px] border-ink p-3.5 min-[900px]:p-5">
+    <section aria-labelledby="have-h" className="no-print border-[3px] border-ink p-3.5 min-[900px]:p-5">
       <h3 id="have-h" className="h-sub">
         got any of these already?
       </h3>
-      <p className="mt-2 text-ink-2">Tap what you have and it comes off your list.</p>
-      <ul className="mt-4 grid grid-cols-2 gap-2 min-[1100px]:grid-cols-4">
+      <p className="mt-1 text-ink-2">Tap them to take them off.</p>
+      <ul className="mt-4 grid grid-cols-2 gap-2 min-[1200px]:grid-cols-4">
         {choices.map((c) => {
           const on = has(c.id);
           return (
@@ -51,24 +50,19 @@ export function HaveAlready({
                 type="button"
                 aria-pressed={on}
                 onClick={() => onToggle(c.id)}
-                className={`flex h-full min-h-28 w-full flex-col items-center justify-center gap-1.5 rounded-[4px] border-2 border-ink px-2 py-3 text-center font-bold leading-tight focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink ${on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-[var(--hover)]"}`}
+                className={`flex h-full min-h-14 w-full items-center gap-2 rounded-[4px] border-2 border-ink px-2 py-1.5 text-left text-[0.9375rem] font-bold leading-tight focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink ${on ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-[var(--hover)]"}`}
               >
                 {/* On a paper patch so the drawing reads on a filled tile too */}
-                <span className="grid h-12 w-12 place-items-center rounded-[3px] bg-paper">
-                  <Pictogram lineId={c.id} className="h-11 w-11" />
+                <span className="grid h-9 w-9 flex-none place-items-center rounded-[3px] bg-paper">
+                  <Pictogram lineId={c.id} className="h-8 w-8" />
                 </span>
-                <span>{c.label}</span>
-                <span aria-hidden="true" className={`text-[0.8125rem] font-normal ${on ? "" : "invisible"}`}>
-                  got it
-                </span>
+                <span className="min-w-0 flex-1">{c.label}</span>
+                {on ? <Check aria-hidden="true" size={18} strokeWidth={3} className="flex-none" /> : null}
               </button>
             </li>
           );
         })}
       </ul>
-      <a href="#kit-stage-1" className="arrow-link mt-4">
-        {any ? "see what I still need" : "skip to my list"} <DownArrow />
-      </a>
     </section>
   );
 }

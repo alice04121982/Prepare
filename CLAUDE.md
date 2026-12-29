@@ -81,10 +81,13 @@ What to get and every way to order a kit live on one page, `/checklist`
 ("what to get"; the checklist and the kits page were merged on 26 September
 2026). It is `KitPlanner` (anchor `#your-kit`) opened on a kit from
 `lists.ts` or on "your own length" (no list, 1 to 90 days), then the FAQ
-with its JSON-LD. The list is a shopping list: every line starts ticked (on
-the list); unticking takes it off, and a "send your list to Amazon" block
-(`#kit-send`) follows with one basket button. "Other ways to buy" (maker
-first, supermarkets, each product) sits below it. Typing a number of
+with its JSON-LD. Keep it simple: two questions (who is at home, what you
+have already), then "your list" with one basket button (`#kit-send`) above
+the lines. Days, kit, price range and the other household details are folded
+under "change days, price and more". Each line is one row (tick, name,
+amount) that opens to show the reason, free option and product; every line
+starts ticked and unticking takes it off. Other shops and the jobs list are
+folded below. Put new detail inside a fold, not on the page. Typing a number of
 days moves to the kit that covers it (`listForDays`). `/kits` and
 `/kits/[slug]` redirect here in `next.config.ts` (a kit's address becomes
 `?list=<slug>`), as do the older `/lists`, `/build-your-kit` and `/basket`;

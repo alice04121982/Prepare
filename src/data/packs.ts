@@ -77,7 +77,8 @@ function packUnits(line: KitLine, product: Product, people: number): number {
  */
 export function buysFor(lines: KitLine[], people: number, tier: Tier = "regular"): PackBuy[] {
   return lines.flatMap((line) => {
-    const options = productsFor(line.id, tier);
+    // Grab bag lines borrow their product from the home line (productsFrom).
+    const options = productsFor(line.id.startsWith("gb-") ? (line.productsFrom ?? line.id) : line.id, tier);
     const shared = options.filter((p) => p.share);
     const chosen = shared.length ? shared : options.slice(0, 1);
     return chosen.map((product) => {
