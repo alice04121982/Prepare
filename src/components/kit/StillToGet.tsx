@@ -76,7 +76,7 @@ export function StillToGetBar({
     <div
       aria-hidden={!show}
       inert={!show}
-      className={`no-print fixed inset-x-0 bottom-0 z-30 border-t-[3px] border-ink bg-paper px-5 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] min-[900px]:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+      className={`no-print fixed inset-x-0 bottom-0 z-30 border-t-[3px] border-ink bg-paper px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] min-[900px]:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
     >
       <div className="flex items-center justify-between gap-4">
         <p className="flex min-w-0 items-baseline gap-2 font-extrabold leading-tight">
@@ -85,13 +85,13 @@ export function StillToGetBar({
               <span className="display text-[2rem] tabular-nums" style={{ fontVariationSettings: '"wdth" 115' }}>
                 {remaining}
               </span>
-              <span>on your list</span>
+              <span className="max-w-[4.5rem] text-[0.9375rem] leading-tight">on your list</span>
             </>
           ) : (
             <span>nothing on your list</span>
           )}
         </p>
-        <a href="#buy" onClick={goToBuy} className="btn btn-secondary flex-none">
+        <a href="#buy" onClick={goToBuy} className="btn btn-secondary flex-none !px-3.5">
           send to Amazon <DownArrow />
         </a>
       </div>

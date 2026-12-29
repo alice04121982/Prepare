@@ -168,6 +168,14 @@ const DRAWINGS: Record<string, ReactNode> = {
       <path d="M13 21h22M13 26h22" {...L} />
     </>
   ),
+  // Folded blanket with its striped edge.
+  warmth: (
+    <>
+      <rect x="6" y="12" width="36" height="28" rx="4" {...O} />
+      <path d="M6 24h36" {...L} />
+      <path d="M12 30h24M12 35h24" {...L} />
+    </>
+  ),
   // First aid case with a cross.
   firstaid: (
     <>

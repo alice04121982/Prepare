@@ -15,6 +15,7 @@ import {
 import { ExternalLink } from "lucide-react";
 import { amazonProductUrl, productsFor, type Tier } from "@/data/products";
 import { Counter, DaysControl, FixedDays, OptionRow, TickBox } from "@/components/kit/Controls";
+import { HaveAlready } from "@/components/kit/HaveAlready";
 import { ListPicker } from "@/components/kit/ListPicker";
 import { TierPicker } from "@/components/kit/TierPicker";
 import { DownArrow, goToBuy, StillToGetBar } from "@/components/kit/StillToGet";
@@ -347,6 +348,12 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
           </div>
         </div>
 
+        <HaveAlready
+          lineIds={lines.map((l) => l.id)}
+          has={(id) => have.has(kitLineKey(id))}
+          onToggle={(id) => toggleHave(kitLineKey(id))}
+        />
+
         {/* Stage 1 */}
         <h3 id="kit-stage-1" className="h-sub mt-10">
           your shopping list
@@ -375,7 +382,7 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
                     return (
                       <li
                         key={l.id}
-                        className={`grid grid-cols-[2.75rem_minmax(0,1fr)_auto] gap-x-2.5 px-1.5 py-3 break-inside-avoid min-[900px]:gap-x-4 min-[900px]:px-3.5 min-[900px]:py-4 ${got ? "bg-hush" : ""}`}
+                        className={`grid grid-cols-[2.75rem_minmax(0,1fr)_auto] content-start gap-x-2.5 px-1.5 py-3 break-inside-avoid min-[900px]:gap-x-4 min-[900px]:px-3.5 min-[900px]:py-4 ${got ? "bg-hush" : ""}`}
                       >
                         <TickBox checked={!got} onChange={() => toggleHave(key)} label={`${l.item}: on the list`} />
                         <div className={`min-w-0 max-w-[62ch] pt-2 ${got ? "text-ink-2" : ""}`}>
@@ -387,7 +394,15 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
                               </span>
                             ) : null}
                           </p>
-                          {l.unit ? <p className="mt-0.5 font-bold">{l.unit}</p> : null}
+                        </div>
+                        <span
+                          className={`display min-w-[2.5ch] pt-1 pr-2 text-right text-[2rem] tabular-nums min-[900px]:pr-0 min-[900px]:text-[2.75rem] ${got ? "text-ink-2 line-through decoration-[3px]" : ""}`}
+                          style={{ fontVariationSettings: '"wdth" 115' }}
+                        >
+                          {l.quantity ? l.quantity : ""}
+                        </span>
+                        <div className={`col-span-3 min-w-0 max-w-[62ch] px-2 min-[900px]:px-1 min-[1100px]:col-span-1 min-[1100px]:col-start-2 min-[1100px]:px-0 ${got ? "text-ink-2" : ""}`}>
+                          {l.unit ? <p className="mt-1 font-bold leading-snug min-[1100px]:mt-0.5">{l.unit}</p> : null}
                           <p className="mt-1.5 text-[0.9375rem] leading-snug text-ink-2">{l.basis}</p>
                           <FreeOption text={l.freeOption} />
                           {l.products?.length ? (
@@ -416,12 +431,6 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
                               ))
                             : null}
                         </div>
-                        <span
-                          className={`display min-w-[2.5ch] pt-1 text-right text-[2rem] tabular-nums min-[900px]:text-[2.75rem] ${got ? "text-ink-2 line-through decoration-[3px]" : ""}`}
-                          style={{ fontVariationSettings: '"wdth" 115' }}
-                        >
-                          {l.quantity ? l.quantity : ""}
-                        </span>
                       </li>
                     );
                   })}
