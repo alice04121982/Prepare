@@ -8,7 +8,7 @@ import Arrow from "@/components/home/Arrow";
 import { getGuide, guides } from "@/data/guides";
 import { amazonSearchUrl } from "@/lib/amazon";
 import { productForPick } from "@/data/products";
-import { AddToBasketButton } from "@/components/AmazonBasketButton";
+import AmazonBasketButton, { AddToBasketButton, basketLabel } from "@/components/AmazonBasketButton";
 
 export const dynamicParams = false;
 
@@ -43,6 +43,16 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
 
   const related = guide.related.map(getGuide).filter((g): g is NonNullable<typeof g> => Boolean(g));
 
+  // One of each pick from "what to have ready", for the button under the answer.
+  const picks = [
+    ...new Set(
+      guide.ready.flatMap((r) => {
+        const product = r.lineId ? productForPick(r.lineId, r.pick) : undefined;
+        return product ? [product.asin] : [];
+      }),
+    ),
+  ].map((asin) => ({ asin, quantity: 1 }));
+
   return (
     <main>
       <PageIntro
@@ -55,6 +65,21 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
             {p}
           </p>
         ))}
+        {picks.length ? (
+          <div className="basis-full">
+            <div className="max-w-[30rem]">
+              <AmazonBasketButton
+                items={picks}
+                note="One of each. You confirm on Amazon. As an Amazon Associate we earn from qualifying purchases."
+              >
+                {basketLabel(picks.length)}
+              </AmazonBasketButton>
+              <a href="#ready-h" className="mt-1 inline-flex min-h-11 items-center font-bold">
+                see what is in it first
+              </a>
+            </div>
+          </div>
+        ) : null}
       </PageIntro>
 
       <section aria-labelledby="steps-h" className="border-b-[3px] border-ink py-14 min-[900px]:py-20">
