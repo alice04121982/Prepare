@@ -68,7 +68,7 @@ no requests. Edit the data, not the guide.
 
 `official-channels.ts` lists where to go for instructions during an
 emergency (Emergency Alerts, gov.uk, BBC, the council, 999 and 111). It
-shows on the home page and in the offline guide. The site prepares people
+shows folded on the home page and in the offline guide. The site prepares people
 beforehand; it publishes no live updates and takes no political view.
 
 `Diagram.tsx` draws figures taken from these same files, so a change to
@@ -91,10 +91,10 @@ folded below. Put new detail inside a fold, not on the page. Typing a number of
 days moves to the kit that covers it (`listForDays`). `/kits` and
 `/kits/[slug]` redirect here in `next.config.ts` (a kit's address becomes
 `?list=<slug>`), as do the older `/lists`, `/build-your-kit` and `/basket`;
-`checklist/household.ts` reads the old `p` (people) as adults. The home page
-kit box (`home/StarterBaskets`) is the quick route: people, days and price
-range, straight to an Amazon basket, with "what is in it" opening
-`/checklist`.
+`checklist/household.ts` reads the old `p` (people) as adults. The home page is
+the quick route (`home/QuickKit`): who is at home, what you have already,
+then one Amazon basket button, with days and price folded. Keep the home
+page to that and a short list of links.
 
 Under the days box, a price range picker (budget, regular, premium) chooses
 which products fill the basket, showing each range's rough total for the
@@ -120,8 +120,8 @@ together without a provider. Two surfaces read it:
   taken off the shopping list (unticked, usually because they have it); it
   drops out of the basket and the copied text. The record's name and keys
   predate this, so existing choices carry over.
-- `home/StepState` (the counts on the home page's steps, over the checklist
-  items the planner covers)
+- `home/QuickKit` on the home page: the same question and engine, so its
+  basket matches the planner's for that household.
 
 `src/data/have-map.ts` maps each planner line id to the checklist item it
 covers. Several lines share one item on purpose, so they move together; the
@@ -141,7 +141,7 @@ been read, so counts wait rather than flashing a zero through hydration.
 The client islands are `KitPlanner` (with
 `kit/StillToGet`, `kit/HaveAlready`, the optional "got any of these
 already?" picker above the list, and `kit/ListPicker`), the homepage's
-`home/ReachBar`, `home/StarterBaskets` and `home/StepState`, and `SaferWorld` on `/worried`.
+`home/QuickKit`, and `SaferWorld` on `/worried`.
 Everything else is a server component,
 including `Diagram.tsx`, which is inline SVG. The site has no photographs
 or stock illustrations.

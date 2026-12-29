@@ -1,30 +1,11 @@
-import { buildKit, defaultHousehold, type KitLine } from "@/data/kit-rules";
+import type { KitLine } from "@/data/kit-rules";
 import { productsFor, type Product, type Tier } from "@/data/products";
 
 /**
- * Complete packs for the homepage: everything on the planner's list for a
- * household and a length of time, in one Amazon basket.
- *
- * A pack never leaves things out to hit a price. The price is what the
- * household's list costs, estimated from the middle of each product's price
- * band (Amazon forbids quoting live prices that can go stale, so the page
- * says "about").
- *
- * Drinking water is bottled for the first week only. A month of bottled
- * water for four is about 340 litres, far more than a home can store, and
- * water cuts rarely last beyond days. After the first week the household
- * relies on the planner's containers, filled from the tap, with the one
- * pack of tablets (or boiling) for any other water.
+ * Turns planner lines into Amazon basket buys. A price is estimated from the
+ * middle of each product's price band (Amazon forbids quoting live prices
+ * that can go stale, so pages say "about").
  */
-export const DURATIONS = [
-  { days: 3, label: "3 days", note: "the government's advice" },
-  { days: 7, label: "1 week" },
-  { days: 14, label: "2 weeks" },
-  { days: 28, label: "4 weeks" },
-] as const;
-export type PackDays = (typeof DURATIONS)[number]["days"];
-
-export const BOTTLED_DAYS = 7;
 
 /**
  * Lines bought once and kept, as opposed to food, water and supplies that
@@ -34,22 +15,6 @@ export const BOTTLED_DAYS = 7;
 const KIT_ONCE = new Set(["torch", "lantern", "powerbank", "radio", "firstaid", "tin-opener", "water-extra", "purify"]);
 
 export type PackBuy = { line: KitLine; product: Product; quantity: number; cost: number };
-
-export type Pack = {
-  people: number;
-  days: number;
-  buys: PackBuy[];
-  /** Estimated total in pounds, rounded to the nearest pound. */
-  estimate: number;
-  /** The part of the estimate that is kit bought once (torches, radio). */
-  kitOnce: number;
-  /** The part that is food, water and supplies. */
-  supplies: number;
-  /** Lines still needed that the basket cannot hold: prescriptions, cash, things with no product yet. */
-  elsewhere: KitLine[];
-  /** Litres of bottled drinking water in the pack. */
-  bottledLitres: number;
-};
 
 /** "£15 to £25" gives 20; "£1 to £2" gives 1.5. */
 export function midPrice(band: string): number {
@@ -88,39 +53,8 @@ export function buysFor(lines: KitLine[], people: number, tier: Tier = "regular"
   });
 }
 
-/**
- * The pack for `people` over `days`, leaving out anything the reader has
- * already ticked (`owned` returns true for a line id they have).
- */
-export function buildPack(
-  people: number,
-  days: number,
-  owned: (lineId: string) => boolean = () => false,
-  tier: Tier = "regular",
-): Pack {
-  const household = { ...defaultHousehold, adults: Math.max(1, people), days };
-  const { lines } = buildKit(household);
-  const bottledDays = Math.min(days, BOTTLED_DAYS);
-  const bottled = buildKit({ ...household, days: bottledDays }).lines.find((l) => l.id === "water");
-  const adjusted = lines.map((line) => (line.id === "water" && bottled ? bottled : line));
-  const needed = adjusted.filter((l) => !owned(l.id));
-  const buys = buysFor(needed, household.adults, tier);
-  const bought = new Set(buys.map((b) => b.line.id));
-  const waterBuy = buys.find((b) => b.line.id === "water");
-
-  return {
-    people: household.adults,
-    days,
-    buys,
-    ...packTotals(buys),
-    elsewhere: needed.filter((l) => !bought.has(l.id)),
-    // A planner unit of water is a six-pack of 1.5 litres: 9 litres.
-    bottledLitres: waterBuy ? Math.round(waterBuy.quantity * (waterBuy.product.unitsPerProduct ?? 1) * 9) : 0,
-  };
-}
-
 /** The estimate and its two parts, for any set of buys: all of a pack, or what the reader has left ticked. */
-export function packTotals(buys: PackBuy[]): Pick<Pack, "estimate" | "kitOnce" | "supplies"> {
+export function packTotals(buys: PackBuy[]): { estimate: number; kitOnce: number; supplies: number } {
   const sum = (list: PackBuy[]) => Math.round(list.reduce((total, b) => total + b.cost, 0));
   return {
     estimate: sum(buys),

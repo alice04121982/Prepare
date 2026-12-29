@@ -101,7 +101,7 @@ export default function DoNowPage() {
             <Link href="/checklist" className="btn btn-primary btn-lg">
               check your cupboard <Arrow />
             </Link>
-            <Link href="/#hero-actions" className="btn btn-secondary btn-lg">
+            <Link href="/#your-basket" className="btn btn-secondary btn-lg">
               see the ready-made kits
             </Link>
           </div>
