@@ -36,7 +36,7 @@ export default function PageIntro({ title, lede, children, aside, asideWideOnly 
       >
         <div>
           <h1
-            className="display max-w-[16ch] text-[clamp(2.5rem,11vw,5.5rem)]"
+            className="display max-w-[16ch] text-[clamp(2.25rem,11vw,5.5rem)]"
             style={{ fontVariationSettings: '"wdth" 112' }}
           >
             {title}
