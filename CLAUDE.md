@@ -136,7 +136,8 @@ been read, so counts wait rather than flashing a zero through hydration.
 ### Server components by default
 
 The client islands are `KitPlanner` (with
-`kit/StillToGet` and `kit/ListPicker`), the homepage's
+`kit/StillToGet`, `kit/HaveAlready`, the optional "got any of these
+already?" picker above the list, and `kit/ListPicker`), the homepage's
 `home/ReachBar`, `home/StarterBaskets` and `home/StepState`, and `SaferWorld` on `/worried`.
 Everything else is a server component,
 including `Diagram.tsx`, which is inline SVG. The site has no photographs
