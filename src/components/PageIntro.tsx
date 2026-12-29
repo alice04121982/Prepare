@@ -20,13 +20,15 @@ type Props = {
   children?: ReactNode;
   /** Optional explanatory diagram, beside the text on wide screens and under it on phones. */
   aside?: ReactNode;
+  /** Leave the aside out on phones, where it would push the page down. */
+  asideWideOnly?: boolean;
 };
 
 /**
  * Page opener: the heading in heavy lowercase and the lede under it, closed by
  * an ink rule. Plain paper on purpose: colour is kept for categories.
  */
-export default function PageIntro({ title, lede, children, aside }: Props) {
+export default function PageIntro({ title, lede, children, aside, asideWideOnly }: Props) {
   return (
     <div className="border-b-[3px] border-ink">
       <div
@@ -44,7 +46,7 @@ export default function PageIntro({ title, lede, children, aside }: Props) {
           </div>
           {children ? <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">{children}</div> : null}
         </div>
-        {aside ? <div className="mx-auto w-full max-w-[440px] text-ink">{aside}</div> : null}
+        {aside ? <div className={`mx-auto w-full max-w-[440px] text-ink ${asideWideOnly ? "hidden min-[900px]:block" : ""}`}>{aside}</div> : null}
       </div>
     </div>
   );

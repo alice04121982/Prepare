@@ -56,7 +56,8 @@ export default async function ChecklistPage({
       <PageIntro
         title="what to get"
         aside={<Diagram name="water" />}
-        lede="Say who lives with you and see your shopping list, with every amount worked out. Take off anything you already have, then send the rest to Amazon. Every figure comes from public emergency guidance."
+        asideWideOnly
+        lede="Two quick questions, then your shopping list, with every amount worked out."
       />
 
       {/* The planner: choose a kit, say who lives with you, tick, buy */}
