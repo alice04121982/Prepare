@@ -27,21 +27,24 @@ export function HaveAlready({
   lineIds,
   has,
   onToggle,
+  plain = false,
 }: {
   lineIds: string[];
   has: (id: string) => boolean;
   onToggle: (id: string) => void;
+  /** Inside another panel: no border of its own, two tiles across. */
+  plain?: boolean;
 }) {
   const choices = COMMON.filter((c) => lineIds.includes(c.id));
   if (!choices.length) return null;
 
   return (
-    <section aria-labelledby="have-h" className="no-print border-[3px] border-ink p-3.5 min-[900px]:p-5">
+    <section aria-labelledby="have-h" className={`no-print p-3.5 min-[900px]:p-5 ${plain ? "" : "border-[3px] border-ink"}`}>
       <h3 id="have-h" className="h-sub">
         got any of these already?
       </h3>
       <p className="mt-1 text-ink-2">Tap them to take them off.</p>
-      <ul className="mt-4 grid grid-cols-2 gap-2 min-[1200px]:grid-cols-4">
+      <ul className={`mt-4 grid grid-cols-2 gap-2 ${plain ? "" : "min-[1200px]:grid-cols-4"}`}>
         {choices.map((c) => {
           const on = has(c.id);
           return (

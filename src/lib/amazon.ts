@@ -55,3 +55,7 @@ export function priceTime(iso: string) {
     timeZone: "Europe/London",
   });
 }
+
+/** Shown wherever a basket or product link earns. Binding: docs/monetisation-plan.md. */
+export const DISCLOSURE =
+  "Some links on this page earn us a small commission. It never changes what we recommend, and the free option is always listed first.";

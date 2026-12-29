@@ -26,7 +26,7 @@ import AmazonBasketButton, { AddToBasketButton, basketLabel } from "@/components
 import { useHave } from "@/lib/have";
 import { daysRangeFor, defaultDaysFor, listBySlug, listForDays, type ListSlug } from "@/data/lists";
 
-import { AMAZON_TAG as TAG, LIVE_PRICE_NOTE, PRICE_NOTE, priceTime, type Offers } from "@/lib/amazon";
+import { DISCLOSURE, AMAZON_TAG as TAG, LIVE_PRICE_NOTE, PRICE_NOTE, priceTime, type Offers } from "@/lib/amazon";
 import { AmazonPick } from "@/components/kit/AmazonPick";
 import { Pictogram } from "@/components/kit/Pictogram";
 
@@ -52,8 +52,6 @@ function Swatch({ category }: { category: string }) {
   );
 }
 
-const DISCLOSURE =
-  "Some links on this page earn us a small commission. It never changes what we recommend, and the free option is always listed first.";
 
 /** The default buy view: the maker or specialist first, Amazon as the fallback. */
 const MAKER_FIRST = {
