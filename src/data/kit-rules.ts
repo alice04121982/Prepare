@@ -266,13 +266,13 @@ export function buildKit(h: Household): { lines: KitLine[]; tasks: KitTask[] } {
     },
     {
       id: "milk",
-      search: "long life milk 1 litre",
+      search: "UHT long life milk 1 litre",
       category: "Food",
-      item: "Long-life milk or plant milk",
+      item: "Milk (UHT)",
       quantity: ceil((0.25 * peopleWhoDrink * d)),
       unit: "one-litre cartons",
-      basis: "A quarter of a litre per person per day for tea, cereal and cooking.",
-      products: [{ name: "Own-brand UHT milk or oat milk", tier: "budget", priceBand: "£1 to £1.50 a litre" }],
+      basis: "A quarter of a litre per person per day for tea, cereal and cooking. UHT plant milk works too.",
+      products: [{ name: "Own-brand UHT long-life milk", tier: "budget", priceBand: "£1 to £1.50 a litre" }],
     },
     {
       id: "oats",
