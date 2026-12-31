@@ -5,6 +5,9 @@ import { nationsNote, officialChannels, officialChannelsIntro } from "@/data/off
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  title: { absolute: "Stay Prepared: UK prepper checklist and emergency kit" },
+  description:
+    "Prepping made simple for UK homes. Say who is at home and what you have, then get your emergency kit list for power cuts and water cuts.",
 };
 
 const more = [
