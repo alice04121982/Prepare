@@ -22,6 +22,17 @@ export const metadata: Metadata = {
   },
   description:
     "A UK guide to getting your household ready for disruption, whether it lasts a day or months: what to keep, how much, and what to do first.",
+  // Google ignores this tag; some other search engines still read it.
+  keywords: [
+    "prepper UK",
+    "prepping UK",
+    "emergency kit",
+    "72 hour kit",
+    "power cut kit",
+    "emergency food and water",
+    "household emergency checklist",
+    "stockpile list UK",
+  ],
   openGraph: {
     type: "website",
     siteName: "Stay Prepared",
