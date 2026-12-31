@@ -301,7 +301,7 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
             <p className="mt-2 max-w-[52ch] text-ink-2">
               {remaining
                 ? "Nothing on your list is sold as a single Amazon product. See other shops below."
-                : "You have taken everything off. Tick a line to put it back."}
+                : "You have taken everything off. Put things back below."}
             </p>
           )}
         </div>
@@ -317,9 +317,9 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
           </button>
         ) : null}
 
-        <div id="kit-stage-1" className="mt-3 border-[3px] border-ink">
-          {categories.map((c, gi) => {
-            const items = lines.filter((l) => l.category === c);
+        <div id="kit-stage-1" className={`mt-3 border-ink ${toBuy.length ? "border-[3px]" : ""}`}>
+          {categories.filter((c) => toBuy.some((l) => l.category === c)).map((c, gi) => {
+            const items = toBuy.filter((l) => l.category === c);
             return (
               <section key={c} aria-labelledby={`kit-cat-${gi}`} className={gi ? "border-t-[3px] border-ink" : ""}>
                 <h3
@@ -397,6 +397,27 @@ export default function KitPlanner({ initial, offers = {} }: { initial?: Househo
             );
           })}
         </div>
+
+        {haveReady && ticked > 0 ? (
+          <Fold id="kit-off" title={<span>taken off your list ({ticked})</span>} className="no-print mt-4 border-y-[3px] border-ink">
+            <ul className="mt-3 divide-y divide-ink pb-2">
+              {lines
+                .filter((l) => have.has(kitLineKey(l.id)))
+                .map((l) => (
+                  <li key={l.id} className="flex items-center justify-between gap-3 py-2">
+                    <span className="min-w-0 font-bold leading-snug">{l.item}</span>
+                    <button
+                      type="button"
+                      onClick={() => toggleHave(kitLineKey(l.id))}
+                      className="min-h-11 flex-none font-bold underline underline-offset-4 hover:decoration-4"
+                    >
+                      put back<span className="sr-only">: {l.item}</span>
+                    </button>
+                  </li>
+                ))}
+            </ul>
+          </Fold>
+        ) : null}
 
         <div className="no-print mt-4 flex flex-wrap gap-2">
           <button type="button" onClick={copy} className="btn btn-secondary">

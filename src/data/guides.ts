@@ -618,7 +618,7 @@ export const guides: Guide[] = [
     ready: [
       { item: "Manual tin opener", tip: "Does not need power. Keep it with the tins.", search: "manual tin opener", lineId: "tin-opener" },
       { item: "Oatcakes", tip: "A box keeps for months and needs no cooking.", search: "oatcakes" },
-      { item: "Long-life milk", tip: "UHT cartons keep for months unopened.", search: "UHT semi skimmed milk", lineId: "milk" },
+      { item: "Milk (UHT)", tip: "UHT cartons keep for months unopened.", search: "UHT semi skimmed milk", lineId: "milk" },
       { item: "Tinned fish", tip: "Protein that is cooked in the tin and eaten cold.", search: "tinned tuna multipack", lineId: "tins", pick: "tuna" },
     ],
     sources: [

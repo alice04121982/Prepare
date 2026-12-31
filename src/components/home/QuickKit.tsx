@@ -44,6 +44,8 @@ export default function QuickKit() {
     TIERS.map((t) => [t, packTotals(buysFor(toBuy, eating, t)).estimate]),
   ) as Record<Tier, number>;
   const people = eating + h.babies;
+  // Named beside the button, because not every item changes the basket count.
+  const takenOff = lines.filter((l) => have.has(kitLineKey(l.id))).map((l) => l.item.toLowerCase());
   const length = LENGTHS.find((l) => l.days === h.days)?.label ?? `${h.days} days`;
   const listHref = `/checklist${householdToQuery(household)}#your-kit`;
 
@@ -107,6 +109,7 @@ export default function QuickKit() {
           {people} {people === 1 ? "person" : "people"}, {length}
           {buys.length ? <span className="tabular-nums">, about &pound;{estimates[tier]}</span> : null}
         </p>
+        {takenOff.length ? <p className="mb-2 text-sm leading-snug text-ink-2">Taken off: {takenOff.join(", ")}.</p> : null}
         {buys.length ? (
           <AmazonBasketButton
             items={buys.map((b) => ({ asin: b.product.asin, quantity: b.quantity }))}
