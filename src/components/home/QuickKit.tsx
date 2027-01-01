@@ -54,7 +54,7 @@ export default function QuickKit() {
       <div className="min-[900px]:grid min-[900px]:grid-cols-2">
         <section aria-labelledby="who-h" className="min-[900px]:border-r-[3px] min-[900px]:border-ink">
           <h2 id="who-h" className="border-b-[3px] border-ink px-4.5 py-3 text-[1.5rem] min-[900px]:px-6">
-            who&rsquo;s at home?
+            1. who&rsquo;s at home?
           </h2>
           <Counter label="Adults" value={h.adults} onChange={(v) => set("adults", v)} min={1} />
           <Counter label="Children (3 to 17)" value={h.children} onChange={(v) => set("children", v)} />
@@ -99,9 +99,11 @@ export default function QuickKit() {
         </section>
 
         <div className="border-t-[3px] border-ink min-[900px]:border-t-0">
-          <HaveAlready plain lineIds={lines.map((l) => l.id)} has={(id) => have.has(kitLineKey(id))} onToggle={(id) => toggle(kitLineKey(id))} />
+          <HaveAlready plain title="2. got any of these already?" lineIds={lines.map((l) => l.id)} has={(id) => have.has(kitLineKey(id))} onToggle={(id) => toggle(kitLineKey(id))} />
         </div>
       </div>
+
+      <h2 className="border-t-[3px] border-ink px-4.5 py-3 text-[1.5rem] min-[900px]:px-6">3. get your list</h2>
 
       {/* Stays at the foot of a phone screen until you reach its place, so the basket is always one tap away. */}
       <div className="sticky bottom-0 z-10 border-t-[3px] border-ink bg-paper px-3.5 py-3 min-[900px]:static min-[900px]:px-6 min-[900px]:py-5">
