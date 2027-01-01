@@ -24,13 +24,13 @@ export default function Home() {
     <main>
       <div className="wrap pb-10 pt-8 min-[900px]:pb-16 min-[900px]:pt-14">
         <h1
-          className="display max-w-[18ch] text-[clamp(2.25rem,10vw,4rem)]"
+          className="display max-w-[20ch] text-[clamp(2.25rem,10vw,4rem)]"
           style={{ fontVariationSettings: '"wdth" 108' }}
         >
-          get your home ready
+          what to keep at home for an emergency
         </h1>
         <p className="mt-3 max-w-[46ch] text-[1.1875rem] leading-normal">
-          For when the power, water or shops stop. Two questions, then it goes in your Amazon basket.
+          A free list for power cuts, water cuts and empty shelves, with amounts for your household.
         </p>
         <div className="mt-6 min-[900px]:mt-8">
           <QuickKit />
